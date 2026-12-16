@@ -1,25 +1,36 @@
-# Release DLL — consumer artifact
+# cpustat
 
-Small repo containing a single prebuilt **Release** DLL (and optional `.lib` / headers) intended to be used by another C++ project. No source or host code is included.
+A small desktop monitor for live CPU and memory usage, with a compact rolling graph and configurable refresh interval.
 
-## Contents
-- `releases/` — `MyLib.dll` (Release). May include `MyLib.lib` and `MyLib.h` if provided.
+## Features
 
-## Usage (short)
-- **Link-time**: add `MyLib.lib` to your linker inputs and ship `MyLib.dll` alongside your executable.
-- **Runtime/dynamic load**: use `LoadLibrary` / `GetProcAddress` (Windows) or `dlopen` / `dlsym` (POSIX) to load and call exported functions.
+- CPU and memory utilization sampled with `psutil`
+- 60-sample graph for both metrics
+- Adjustable refresh interval from 0.5 to 10 seconds
+- No telemetry or remote connections
 
-Example (Windows):
-```cpp
-#include <windows.h>
-typedef int (__stdcall *Fn_DoWork)(int);
+## Requirements
 
-HMODULE h = LoadLibraryA("MyLib.dll");
-if (h) {
-    Fn_DoWork doWork = (Fn_DoWork)GetProcAddress(h, "DoWork");
-    if (doWork) {
-        int r = doWork(42);
-        // ...
-    }
-    FreeLibrary(h);
-}
+Python 3.9 or newer, Tkinter, and `psutil`.
+
+## Installation
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
+python main.py
+```
+
+Change the refresh interval in the window. Close the window to stop sampling.
+
+## Migration note
+
+This replaces the previous `Immortal-Softwares` project with a local CPU and memory monitor. Existing commits remain in history. Historical release assets are unchanged and require separate review before use.
+
+## Author
+
+Astafofo — [GitHub](https://github.com/astafofo) · [Website](https://astafofo-site.vercel.app)
